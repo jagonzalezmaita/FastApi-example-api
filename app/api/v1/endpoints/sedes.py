@@ -1,0 +1,37 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from app.db.session import get_db
+from app.schemas.sede import SedeCreate, SedeOut, SedeUpdate
+from app.services import sede_service
+
+# Este router define las rutas CRUD (GET, POST, PUT, DELETE) para sedes.
+router = APIRouter(prefix="/sedes", tags=["Sedes"])
+
+# GET: buscar todas las sedes registradas en la DB
+@router.get("/", response_model=list[SedeOut])
+def listar_sedes(db: Session = Depends(get_db)):
+    return sede_service.listar_sedes(db)
+
+
+# GET: buscar una sede usando su id_sede
+@router.get("/{id_sede}", response_model=SedeOut)
+def obtener_sede(id_sede: int, db: Session = Depends(get_db)):
+    return sede_service.obtener_sede(db, id_sede)
+
+
+# POST: crear una nueva sede
+@router.post("/", response_model=SedeOut, status_code=201)
+def crear_sede(sede: SedeCreate, db: Session = Depends(get_db)):
+    return sede_service.crear_sede(db, sede)
+
+
+# PUT: actualiza los datos de una sede usando su id_sede
+@router.put("/{id_sede}", response_model=SedeOut)
+def actualizar_sede(id_sede: int, sede_data: SedeUpdate, db: Session = Depends(get_db)):
+    return sede_service.actualizar_sede(db, id_sede, sede_data)
+
+
+# DELETE: elimina una sede usando su id_sede
+@router.delete("/{id_sede}", status_code=204)
+def eliminar_sede(id_sede: int, db: Session = Depends(get_db)):
+    return sede_service.eliminar_sede(db, id_sede)

@@ -3,9 +3,9 @@ from sqlalchemy import Column, Integer, String, Enum
 from app.db.base import Base
 
 class TipoCanal(enum.Enum):
-    publicidad = "Publicidad"
-    referido = "Referido"
-    otro = "Otro"
+    publicidad = "publicidad"
+    referido = "referido"
+    otro = "otro"
 
 class CanalVenta(Base):
     __tablename__ = "canal_venta"
