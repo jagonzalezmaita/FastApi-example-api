@@ -1,9 +1,18 @@
 from fastapi import APIRouter
 from app.api.v1.endpoints import empleados, sedes, canales, ventas
+from app.core.logger import get_logger
+
+logger = get_logger(__name__)
+
 
 # Se registra el router de cada endpoints  
 api_router = APIRouter()
-api_router.include_router(empleados.router)
-api_router.include_router(sedes.router)
-api_router.include_router(canales.router)
-api_router.include_router(ventas.router)
+try:
+    api_router.include_router(empleados.router)
+    api_router.include_router(sedes.router)
+    api_router.include_router(canales.router)
+    api_router.include_router(ventas.router)
+    logger.info("Routers de la API registrados correctamente")
+except Exception as e:
+    logger.exception("Error registrando routers de la API")
+    raise

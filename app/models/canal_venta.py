@@ -9,7 +9,7 @@ class TipoCanal(enum.Enum):
 
 class CanalVenta(Base):
     __tablename__ = "canal_venta"
-
+    
     id_canal = Column(Integer, primary_key=True, index=True)
     tipo_canal = Column(Enum(TipoCanal), nullable=False)
     canal = Column(String(100), nullable=False)

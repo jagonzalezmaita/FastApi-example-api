@@ -3,6 +3,31 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict
 from datetime import date
 
+
+# ==== Modelos relacionados ====
+class EmpleadoOut(BaseModel):
+    id_empleado: int
+    nombre: str
+    apellido: str
+    email: str
+    # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
+    model_config = ConfigDict(from_attributes=True)
+
+class SedeOut(BaseModel):
+    id_sede: int
+    nombre_sede: str
+    ciudad: str
+    # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
+    model_config = ConfigDict(from_attributes=True)
+
+class CanalVentaOut(BaseModel):
+    id_canal: int
+    tipo_canal: str
+    canal: str
+    # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
+    model_config = ConfigDict(from_attributes=True)
+
+
 # Sin STR devuelve el valor del enum pero no siempre lo trata como str por eso debemos hacer que 
 # herede de str, por lo que Pydantic y FastAPI lo tratan como string válido directamente en 
 # validaciones y respuestas.
@@ -37,5 +62,10 @@ class VentaUpdate(BaseModel):
 class VentaOut(VentaBase):
     '''Schema para manejar la salida de datos incluyendo id'''
     id_venta: int
+    
+    # Relaciones (anidados)
+    empleado: EmpleadoOut
+    sede: SedeOut
+    canal: CanalVentaOut
     # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
     model_config = ConfigDict(from_attributes=True)

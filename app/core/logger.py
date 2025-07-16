@@ -43,7 +43,7 @@ logging.basicConfig(
 # Devuelve un logger si no se agrega handlers (este es el caso), sus mensajes se propagarán al root 
 # y por tanto llegarán a file_handler y console_handler.
 def get_logger(name: str) -> logging.Logger:
-    """Obtiene un logger configurado para un módulo."""
+    '''Obtiene un logger configurado para un módulo.'''
     logger = logging.getLogger(name)
     # Se fuerza a que el logger tome el level asignado en settings, si no existe toma por defecto DEBUG
     logger.setLevel(getattr(logging, settings.log_level.upper(), logging.DEBUG))
@@ -55,10 +55,10 @@ logger = logging.getLogger(__name__)
 
 #===== Integrar logs de Uvicorn =====
 def configure_uvicorn_logging():
-    """
+    '''
     Copia los logs de Uvicorn al archivo log, sin alterar
     la salida normal en consola.
-    """
+    '''
     uvicorn_loggers = ["uvicorn", "uvicorn.error", "uvicorn.access"]
     for name in uvicorn_loggers:
         uvicorn_logger = logging.getLogger(name)
