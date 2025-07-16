@@ -1,4 +1,4 @@
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy.exc import SQLAlchemyError
 from fastapi import HTTPException
 from app.models.venta import Venta
@@ -18,7 +18,14 @@ def listar_ventas(db: Session):
     """
     logger.debug("Consultando todas las ventas")
     try:
-        ventas = db.query(Venta).all()
+        # Con joinedload SQLAlchemy hace un JOIN y solo se hace una query que devuelve 
+        # ventas + empleados + sede + canal. En caso de usar db.query(Venta).all() SQLAlchemy hace 
+        # lazy loading en relationship() lo que genera una nueva query por cada relación.
+        ventas = db.query(Venta).options(
+            joinedload(Venta.empleado),
+            joinedload(Venta.sede),
+            joinedload(Venta.canal)
+        ).all()
         logger.info("Se obtuvieron %d ventas", len(ventas))
         return ventas
     except SQLAlchemyError as e:
@@ -35,7 +42,14 @@ def obtener_venta(db: Session, id_venta: int):
     """
     logger.debug("Buscando venta con id_venta=%d", id_venta)
     try:
-        venta = db.query(Venta).filter(Venta.id_venta == id_venta).first()
+        # Con joinedload SQLAlchemy hace un JOIN y solo se hace una query que devuelve 
+        # ventas + empleados + sede + canal. En caso de usar db.query(Venta).all() SQLAlchemy hace 
+        # lazy loading en relationship() lo que genera una nueva query por cada relación.
+        venta = db.query(Venta).options(
+            joinedload(Venta.empleado),
+            joinedload(Venta.sede),
+            joinedload(Venta.canal)
+        ).filter(Venta.id_venta == id_venta).first()
         if not venta:
             logger.warning("Venta no encontrada, id_venta=%d", id_venta)
             raise HTTPException(
@@ -79,7 +93,18 @@ def crear_venta(db: Session, venta: VentaCreate):
         nueva_venta = Venta(**venta.model_dump())
         db.add(nueva_venta)
         db.commit()
-        db.refresh(nueva_venta)
+        #db.refresh(nueva_venta)    # solo trae los campos de la tabla venta no las relaciones
+        # se optimiza para traer la venta completa con relaciones cargadas en una sola query
+        nueva_venta = (
+            db.query(Venta)
+            .options(
+                joinedload(Venta.empleado),
+                joinedload(Venta.sede),
+                joinedload(Venta.canal)
+            )
+            .filter(Venta.id_venta == nueva_venta.id_venta)
+            .first()
+        )
         logger.info("Venta creada con id_venta=%d", nueva_venta.id_venta)
         return nueva_venta
     except HTTPException:
