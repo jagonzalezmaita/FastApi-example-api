@@ -82,6 +82,7 @@ def get_db():
     '''
     # Crear/obtener una nueva sesión (unidad de trabajo) desde la fábrica SessionLocal
     db = SessionLocal()
+    logger.debug("Sesión de base de datos iniciada")
     try:
         yield db
     except SQLAlchemyError:

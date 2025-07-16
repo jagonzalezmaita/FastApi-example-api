@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     """
 
     # ========= General =========
-    env: str = "dev"
+    env: str = "DEV"
 
     # ========= Directorios base =========
     base_dir: Path = Field(default_factory=lambda: Path(__file__).resolve().parent.parent.parent)

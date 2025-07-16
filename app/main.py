@@ -1,17 +1,19 @@
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
+
+# Configuración inicial de logging
 from app.core.logger import get_logger, configure_uvicorn_logging
+configure_uvicorn_logging()
+logger = get_logger(__name__)
+
+# Configuración/entorno
 from app.core.setting import settings
+logger.info(f"Carga de archivo ENV y creación de la configuración para ENTORNO: {settings.env}")
+
 from app.db.session import init_db
 from app.api.v1.router import api_router
 
-# Configurar uvicorn logging
-configure_uvicorn_logging()
-
-logger = get_logger(__name__)
-
-logger.info("Se lee el archivo ENV y se creo la configuración para la app")
 
 # ===== Lifespan (startup/shutdown) =====
 @asynccontextmanager

@@ -12,7 +12,7 @@ try:
     api_router.include_router(sedes.router)
     api_router.include_router(canales.router)
     api_router.include_router(ventas.router)
-    logger.info("Routers de la API registrados correctamente")
+    logger.info("Routers de la API V1 registrados correctamente")
 except Exception as e:
-    logger.exception("Error registrando routers de la API")
+    logger.exception("Error registrando routers de la API V1")
     raise

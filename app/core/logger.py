@@ -66,5 +66,6 @@ def configure_uvicorn_logging():
         # Solo añadir file_handler si no existe ya para evitar duplicados y no es necesario console_handler
         if not any(isinstance(h, RotatingFileHandler) for h in uvicorn_logger.handlers):
             uvicorn_logger.addHandler(file_handler)
+        uvicorn_logger.propagate = False
     
     logger.debug("Configuración de logging inicializada correctamente")
