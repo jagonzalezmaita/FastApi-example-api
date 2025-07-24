@@ -2,30 +2,9 @@ import enum
 from decimal import Decimal
 from pydantic import BaseModel, ConfigDict
 from datetime import date
-
-
-# ==== Modelos relacionados ====
-class EmpleadoOut(BaseModel):
-    id_empleado: int
-    nombre: str
-    apellido: str
-    email: str
-    # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
-    model_config = ConfigDict(from_attributes=True)
-
-class SedeOut(BaseModel):
-    id_sede: int
-    nombre_sede: str
-    ciudad: str
-    # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
-    model_config = ConfigDict(from_attributes=True)
-
-class CanalVentaOut(BaseModel):
-    id_canal: int
-    tipo_canal: str
-    canal: str
-    # permite que Pydantic v2 convierta objetos SQLAlchemy → JSON automáticamente.
-    model_config = ConfigDict(from_attributes=True)
+from app.schemas.empleado import EmpleadoOut
+from app.schemas.sede import SedeOut
+from app.schemas.canal_venta import CanalVentaOut
 
 
 # Sin STR devuelve el valor del enum pero no siempre lo trata como str por eso debemos hacer que 
@@ -43,6 +22,7 @@ class VentaBase(BaseModel):
     id_empleado: int
     id_sede: int
     id_canal: int
+
 
 class VentaCreate(VentaBase):
     '''Schema para crear una Venta'''

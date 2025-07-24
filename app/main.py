@@ -36,6 +36,7 @@ async def lifespan(app: FastAPI):
         # Inicializar BD
         init_db()
         logger.info("Base de datos inicializada correctamente")
+        logger.info("Esperando la llegada de la primera request...")
         yield  # Aquí corre la app
     except Exception:
         logger.exception("Error durante el startup/shutdown de la aplicación")

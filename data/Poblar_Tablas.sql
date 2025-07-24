@@ -1,3 +1,63 @@
+
+INSERT INTO rol  (id_rol, nombre) VALUES
+(1, "administrador"),
+(2, "supervisor"),
+(3, "vendedor");
+
+
+INSERT INTO permiso (id_permiso, recurso, accion) VALUES
+(1, "empleados", "create"),
+(2, "empleados", "read"),
+(3, "empleados", "update"),
+(4, "empleados", "delete"),
+(5, "sedes", "create"),
+(6, "sedes", "read"),
+(7, "sedes", "update"),
+(8, "sedes", "delete"),
+(9, "canales", "create"),
+(10, "canales", "read"),
+(11, "canales", "update"),
+(12, "canales", "delete"),
+(13, "ventas", "create"),
+(14, "ventas", "read");
+
+INSERT INTO rol_permiso (id_rol, id_permiso) VALUES
+(1,1),
+(1,2),
+(1,3),
+(1,4),
+(1,5),
+(1,6),
+(1,7),
+(1,8),
+(1,9),
+(1,10),
+(1,11),
+(1,12),
+(1,13),
+(1,14),
+(2,1),
+(2,2),
+(2,3),
+(2,6),
+(2,7),
+(2,10),
+(2,11),
+(2,13),
+(2,14),
+(3,2),
+(3,6),
+(3,10),
+(3,13),
+(3,14);
+
+-- Reemplazar "hash" por hash de la contraseña, puedes usar ./script/generar_claves_usuarios.py
+INSERT INTO usuario (id_usuario, username, email, password_hash, id_rol, id_empleado) VALUES
+(1, "admin", "admin@examples.com","hash", 1,1),
+(2, "super", "super@examples.com", "hash", 2,2),
+(3, "vendedor", "vendedor@examples.com", "hash", 3,3)
+
+
 INSERT INTO empleado (id_empleado, nombre, apellido, direccion, ciudad, email) VALUES
 (1, 'Juan', 'Pérez', 'Av. Libertador 1234', 'Santiago', 'juan.perez@example.com'),
 (2, 'María', 'González', 'Calle O’Higgins 567', 'Valparaíso', 'maria.gonzalez@example.com'),

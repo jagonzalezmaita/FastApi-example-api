@@ -21,7 +21,7 @@ def listar_empleados(db: Session) -> list[Empleado]:
         return empleados
     except SQLAlchemyError as e:
         logger.error("Error al listar empleados: %s", e)
-        raise HTTPException(status_code=500, detail="Error interno al listar empleados")
+        raise HTTPException(status_code=500, detail="Error inesperado al listar empleados")
     except Exception as e:
         logger.exception("Error inesperado al listar empleados")
         raise HTTPException(status_code=500, detail="Error inesperado al listar empleados")
@@ -46,7 +46,7 @@ def obtener_empleado(db: Session, id_empleado: int) -> Empleado:
         raise
     except SQLAlchemyError as e:
         logger.error("Error al obtener empleado id=%d: %s", id_empleado, e)
-        raise HTTPException(status_code=500, detail="Error interno al obtener empleado")
+        raise HTTPException(status_code=500, detail="Error inesperado al obtener empleado")
     except Exception as e:
         logger.exception("Error inesperado al obtener empleado id=%d", id_empleado)
         raise HTTPException(status_code=500, detail="Error inesperado al obtener empleado")

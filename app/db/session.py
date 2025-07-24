@@ -11,6 +11,9 @@ from app.models.empleado import Empleado
 from app.models.venta import Venta
 from app.models.sede import Sede
 from app.models.canal_venta import CanalVenta
+from app.models.usuario import Usuario
+from app.models.rol import Rol
+from app.models.permiso import Permiso
 
 
 logger = get_logger(__name__)

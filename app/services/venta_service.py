@@ -30,7 +30,7 @@ def listar_ventas(db: Session):
         return ventas
     except SQLAlchemyError as e:
         logger.error("Error al listar ventas: %s", e)
-        raise HTTPException(status_code=500, detail="Error interno al listar ventas")
+        raise HTTPException(status_code=500, detail="Error inesperado al listar ventas")
     except Exception:
         logger.exception("Error inesperado al listar ventas")
         raise HTTPException(status_code=500, detail="Error inesperado al listar ventas")
@@ -62,7 +62,7 @@ def obtener_venta(db: Session, id_venta: int):
         raise
     except SQLAlchemyError as e:
         logger.error("Error al obtener venta id=%d: %s", id_venta, e)
-        raise HTTPException(status_code=500, detail="Error interno al obtener venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al obtener venta")
     except Exception:
         logger.exception("Error inesperado al obtener venta id=%d", id_venta)
         raise HTTPException(status_code=500, detail="Error inesperado al obtener venta")
@@ -112,7 +112,7 @@ def crear_venta(db: Session, venta: VentaCreate):
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al crear venta: %s", e)
-        raise HTTPException(status_code=500, detail="Error interno al crear venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al crear venta")
     except Exception:
         db.rollback()
         logger.exception("Error inesperado al crear venta")

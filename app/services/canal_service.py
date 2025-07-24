@@ -21,10 +21,10 @@ def listar_canales_ventas(db: Session) -> list[CanalVenta]:
         return canales
     except SQLAlchemyError as e:
         logger.error("Error al listar canales de venta= %s",e)
-        raise HTTPException(status_code=500, detail="Error interno al listar canales de venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al listar canales de venta")
     except Exception as e:
         logger.exception("Error inesperado al listar canales de venta")
-        raise HTTPException(status_code=500, detail="Error inesperado en el servidor")
+        raise HTTPException(status_code=500, detail="Error inesperado al listar canales de venta")
 
 
 def obtener_canal_venta(db: Session, id_canal: int) -> CanalVenta:
@@ -46,10 +46,10 @@ def obtener_canal_venta(db: Session, id_canal: int) -> CanalVenta:
         raise
     except SQLAlchemyError as e:
         logger.error("Error al obtener canal de venta, id_canal=%d: %s",id_canal,e)
-        raise HTTPException(status_code=500, detail="Error interno al obtener canal de venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al obtener canal de venta")
     except Exception as e:
         logger.exception("Error inesperado al obtener canal de venta, id_canal=%d", id_canal)
-        raise HTTPException(status_code=500, detail="Error inesperado en el servidor")
+        raise HTTPException(status_code=500, detail="Error inesperado al obtener canal de venta")
 
 
 def crear_canal_venta(db: Session, canal_venta: CanalVentaCreate) -> CanalVenta:
@@ -67,11 +67,11 @@ def crear_canal_venta(db: Session, canal_venta: CanalVentaCreate) -> CanalVenta:
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al crear canal de venta: %s",e)
-        raise HTTPException(status_code=500, detail="Error interno al crear canal de venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al crear canal de venta")
     except Exception as e:
         db.rollback()
         logger.exception("Error inesperado al crear canal de venta")
-        raise HTTPException(status_code=500, detail="Error inesperado en el servidor")
+        raise HTTPException(status_code=500, detail="Error inesperado al crear canal de venta")
 
 
 def actualizar_canal_venta(
@@ -112,11 +112,11 @@ def actualizar_canal_venta(
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al actualizar canal de venta id=%d: %s",id_canal,e)
-        raise HTTPException(status_code=500, detail="Error interno al actualizar canal de venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al actualizar canal de venta")
     except Exception as e:
         db.rollback()
         logger.exception("Error inesperado al actualizar canal de venta id=%d", id_canal)
-        raise HTTPException(status_code=500, detail="Error inesperado en el servidor")
+        raise HTTPException(status_code=500, detail="Error inesperado al actualizar canal de venta")
 
 
 
@@ -166,8 +166,8 @@ def eliminar_canal_venta(db: Session, id_canal: int) -> None:
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al eliminar canal de venta id=%d: %s",id_canal,e)
-        raise HTTPException(status_code=500, detail="Error interno al eliminar canal de venta")
+        raise HTTPException(status_code=500, detail="Error inesperado al eliminar canal de venta")
     except Exception as e:
         db.rollback()
         logger.exception("Error inesperado al eliminar canal de venta id=%d", id_canal)
-        raise HTTPException(status_code=500, detail="Error inesperado en el servidor")
+        raise HTTPException(status_code=500, detail="Error inesperado al eliminar canal de venta")

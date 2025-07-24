@@ -12,6 +12,11 @@ class Settings(BaseSettings):
     # ========= General =========
     env: str = "DEV"
 
+    # ======= SEGURIDAD / JWT =======
+    secret_key: str
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+
     # ========= Directorios base =========
     base_dir: Path = Field(default_factory=lambda: Path(__file__).resolve().parent.parent.parent)
 

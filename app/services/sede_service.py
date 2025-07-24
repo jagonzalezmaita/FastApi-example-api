@@ -21,7 +21,7 @@ def listar_sedes(db: Session) -> list[Sede]:
         return sedes
     except SQLAlchemyError as e:
         logger.error("Error al listar sedes: %s", e)
-        raise HTTPException(status_code=500, detail="Error interno al listar sedes")
+        raise HTTPException(status_code=500, detail="Error inesperado al listar sedes")
     except Exception:
         logger.exception("Error inesperado al listar sedes")
         raise HTTPException(status_code=500, detail="Error inesperado al listar sedes")
@@ -47,7 +47,7 @@ def obtener_sede(db: Session, id_sede: int) -> Sede:
         raise
     except SQLAlchemyError as e:
         logger.error("Error al obtener sede id=%d: %s", id_sede, e)
-        raise HTTPException(status_code=500, detail="Error interno al obtener sede")
+        raise HTTPException(status_code=500, detail="Error inesperado al obtener sede")
     except Exception:
         logger.exception("Error inesperado al obtener sede id=%d", id_sede)
         raise HTTPException(status_code=500, detail="Error inesperado al obtener sede")
@@ -68,7 +68,7 @@ def crear_sede(db: Session, sede: SedeCreate) -> Sede:
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al crear sede: %s", e)
-        raise HTTPException(status_code=500, detail="Error interno al crear sede")
+        raise HTTPException(status_code=500, detail="Error inesperado al crear sede")
     except Exception:
         db.rollback()
         logger.exception("Error inesperado al crear sede")
@@ -101,7 +101,7 @@ def actualizar_sede(db: Session, id_sede: int, sede_data: SedeUpdate) -> Sede:
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al actualizar sede id=%d: %s", id_sede, e)
-        raise HTTPException(status_code=500, detail="Error interno al actualizar sede")
+        raise HTTPException(status_code=500, detail="Error inesperado al actualizar sede")
     except Exception:
         db.rollback()
         logger.exception("Error inesperado al actualizar sede id=%d", id_sede)
@@ -149,7 +149,7 @@ def eliminar_sede(db: Session, id_sede: int) -> None:
     except SQLAlchemyError as e:
         db.rollback()
         logger.error("Error al eliminar sede id=%d: %s", id_sede, e)
-        raise HTTPException(status_code=500, detail="Error interno al eliminar sede")
+        raise HTTPException(status_code=500, detail="Error inesperado al eliminar sede")
     except Exception:
         db.rollback()
         logger.exception("Error inesperado al eliminar sede id=%d", id_sede)
