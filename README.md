@@ -3,6 +3,7 @@
 Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pydantic**, **SQLAlchemy** y **SQLite**, teniendo un enfoque en **seguridad**, **roles/permisos** y **buenas prácticas de arquitectura**.
 
 
+
 ## 🚀 Características
 
 - **FastAPI 0.116 + Python 3.13**
@@ -16,8 +17,9 @@ Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pyd
 - **Arquitectura modular en capas**: `api`, `services`, `models`, `schemas`, `db`, `core`.
 
 
-## 📂 Estructura del Proyecto
 
+## 📂 Estructura del Proyecto
+```bash
 📦FastApi-example-api
 ┣ 📂app
 ┃ ┣ 📂api/v1/endpoints          # Endpoints CRUD y auth
@@ -33,6 +35,8 @@ Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pyd
 ┣ 📜.env                    # Variables de entorno
 ┣ 📜requirements.txt        # Dependencias
 ┗ 📜README.md
+```
+
 
 
 ## 🛠️ Instalación y Ejecución
@@ -67,6 +71,7 @@ luego una vez creada pueden ir a ./data/Poblar_Tablas.sql para cargar data en DB
 ```
 
 
+
 ## 🔑 Autenticación y roles
 
 La API usa JWT + OAuth2PasswordBearer.
@@ -94,6 +99,8 @@ Ejemplo de payload JWT:
   "exp": 1736539200
 }
 ```
+
+
 
 ## 📌 Endpoints
 
@@ -131,6 +138,7 @@ Ejemplo de payload JWT:
 * POST /api/v1/canales              → crear canal de venta
 * PUT /api/v1/canales/{id}          → actualizar datos canal de venta
 * DELETE /api/v1/canales/{id}       → eliminar canal de venta
+
 
 
 ## Usuarios con sus roles y permisos que uso
