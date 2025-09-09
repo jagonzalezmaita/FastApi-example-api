@@ -59,8 +59,9 @@ uvicorn app.main:app --reload
 # O
 fastapi dev app/main.py
 
-# En mim caso al tener ./log y ./data al usar los comandos anteriores WatchFiles generaba 
-# un exceso de log y use el siguiente comando para dejar fuera esas carpetas:
+# En mim caso al tener ./log y ./data dentro de la raíz del proyecto y al usar los comandos
+# anteriores WatchFiles generaba un exceso de log y use el siguiente comando para dejar
+# fuera del WatchFiles esas carpetas:
 uvicorn app.main:app --reload --reload-dir . --reload-exclude logs --reload-exclude data
 
 
