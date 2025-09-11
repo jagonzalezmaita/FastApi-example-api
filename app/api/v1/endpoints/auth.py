@@ -1,3 +1,4 @@
+from fastapi import Request
 from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
@@ -7,6 +8,8 @@ from app.schemas.usuario import UsuarioOut
 from app.services.auth_service import login
 from app.services.auth_service import get_current_user
 from app.core.logger import get_logger
+from app.core.limiter import limiter
+
 
 logger = get_logger(__name__)
 
@@ -24,7 +27,13 @@ router = APIRouter(prefix="/auth", tags=["Auth"])
         500: {"description": "Error interno en autenticación"}
     }
 )
-def login_usuario(form_data= Depends(OAuth2PasswordRequestForm), db: Session = Depends(get_db)):
+# Sobrescribe el global. máximo 5 intentos de login por IP por minuto (protección fuerza bruta)
+@limiter.limit("5/minute")  
+def login_usuario(
+    request: Request,        # obligatorio para slowapi, aunque no se use
+    form_data= Depends(OAuth2PasswordRequestForm), 
+    db: Session = Depends(get_db)
+):
     '''
     Endpoint de login que retorna un JWT.
     '''

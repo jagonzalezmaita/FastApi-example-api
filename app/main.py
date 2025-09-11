@@ -14,6 +14,14 @@ logger.info(f"Carga de archivo ENV y creación de la configuración para ENTORNO
 from app.db.session import init_db
 from app.api.v1.router import api_router
 
+# Rate limiting
+from app.core.limiter import limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
+
+# Middleware de CORS
+from fastapi.middleware.cors import CORSMiddleware
+
 
 # ===== Lifespan (startup/shutdown) =====
 @asynccontextmanager
@@ -54,6 +62,28 @@ app = FastAPI(
     debug=settings.env.lower() == "dev",
     lifespan=lifespan,
 )
+
+
+# Para producción debes restringir allow_origins a los dominios válidos.
+origins = [
+    "http://localhost",
+    "http://localhost:8000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,          # Lista de orígenes permitidos
+    allow_credentials=False,        # Permitir cookies o auth headers. JWT no necesita cookies
+    allow_methods=["*"],            # GET, POST, PUT, DELETE, etc.
+    allow_headers=["*"],            # Cabeceras que se aceptan
+)
+
+
+# Inicializa el limiter en el state de la app
+app.state.limiter = limiter
+
+# Agregar middleware de Rate Limiting
+app.add_middleware(SlowAPIMiddleware)
 
 
 @app.middleware("http")
@@ -108,6 +138,24 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
                 "detail": "Error inesperado en el servidor"
             }
         }
+    )
+
+
+@app.exception_handler(RateLimitExceeded)
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    '''
+    Captura las excepciones relacionadas con Rate Limit y les da formato
+    '''
+    logger.warning("Rate limit excedido en %s %s", request.method, request.url)
+    return JSONResponse(
+        status_code=429,
+        content={
+            "error": {
+                "code": 429,
+                "detail": "Demasiadas solicitudes. Intenta de nuevo más tarde."
+            }
+        },
+        headers={"Retry-After": "60"},  # opcional: indica cuánto esperar
     )
 
 

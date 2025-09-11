@@ -1,6 +1,6 @@
 # FastApi: CRUD API con Autenticación y Roles
 
-Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pydantic**, **SQLAlchemy** y **SQLite**, teniendo un enfoque en **seguridad**, **roles/permisos** y **buenas prácticas de arquitectura**.
+Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pydantic**, **SQLAlchemy** y **SQLite**, teniendo un enfoque en **seguridad**, **roles/permisos**, **tests automatizados**, **CORS**, y **Rate Limiting**..
 
 
 
@@ -15,6 +15,11 @@ Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pyd
 - **Manejo global de errores y logging** centralizado.
 - **Documentación OpenAPI/Swagger** con soporte para login automático
 - **Arquitectura modular en capas**: `api`, `services`, `models`, `schemas`, `db`, `core`.
+- **CORS** configurado para permitir comunicación con frontends locales.
+- **Rate Limiting**:
+  - Protección de endpoints sensibles como `/login` contra fuerza bruta
+  - Protección general de endpoints para mitigar abuso de clientes legítimos
+- **Tests automatizados** con pytest y fixtures para autenticación JWT
 
 
 
@@ -32,9 +37,12 @@ Este proyecto es un prototipo de API RESTful desarrollada con **FastAPI**, **Pyd
 ┣ 📂data                    # BD SQLite y scripts SQL
 ┣ 📂logs                    # Archivos de log
 ┣ 📂scripts                 # Scripts auxiliares
+┣ 📂tests                   # Pruebas automatizadas
 ┣ 📜.env                    # Variables de entorno
-┣ 📜requirements.txt        # Dependencias
-┗ 📜README.md
+┣ 📜LICENSE
+┣ 📜NOTICE
+┣ 📜README.md
+┗ 📜requirements.txt        # Dependencias
 ```
 
 
@@ -59,9 +67,7 @@ uvicorn app.main:app --reload
 # O
 fastapi dev app/main.py
 
-# En mim caso al tener ./log y ./data dentro de la raíz del proyecto y al usar los comandos
-# anteriores WatchFiles generaba un exceso de log y use el siguiente comando para dejar
-# fuera del WatchFiles esas carpetas:
+# Evitar exceso de log WatchFiles excluyendo carpetas
 uvicorn app.main:app --reload --reload-dir . --reload-exclude logs --reload-exclude data
 
 
@@ -71,14 +77,36 @@ luego una vez creada pueden ir a ./data/Poblar_Tablas.sql para cargar data en DB
 
 ```
 
+## 🌐 CORS
+
+El proyecto incluye middleware CORS para permitir solicitudes desde frontends locales:
+```bash
+    from fastapi.middleware.cors import CORSMiddleware
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost", "http://localhost:3000"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+        allow_credentials=False,  # JWT en headers no necesita cookies
+    )
+```
+>**Nota**: `allow_credentials=True` solo se usa si envías cookies; con JWT en headers basta False.
+
+## 🔒 Rate Limiting
+
+* Se protege `/login` contra fuerza bruta:
+  * Ejemplo: `limiter.limit("5/minute")`
+* El resto de endpoints tienen un límite global por IP para mitigar abuso de clientes legítimos:
+  * Ejemplo: `limiter.limit("100/minute")`
 
 
 ## 🔑 Autenticación y roles
 
 La API usa JWT + OAuth2PasswordBearer.
 
-1. Obtener un token en /api/v1/auth/login
-2. Swagger guardará el token y lo enviará en todas las requests
+1. Obtener un token en `/api/v1/auth/login`
+2. Swagger guardará el token y lo enviará en en headers `Authorization: Bearer <token>`
 3. El acceso a endpoints depende del rol y permisos del usuario
 
 >**Nota**: En mi caso utilizo la app [Bruno](https://www.usebruno.com/) para realizar las requests
@@ -86,7 +114,7 @@ La API usa JWT + OAuth2PasswordBearer.
 Ejemplo de token JWT:
 ```bash
 {
-  "access_token": "eyJhbGc7OiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbaI6ImFkbWluaXN0cmFkb3IiLCJleHAiOjE3NTczNzkwNzd9.eR0JCOjhiZaoMOEf_bhmDxmZNq13imtMTDvSS5KO43k",
+  "access_token": "eyJhbGc7OiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "token_type": "bearer"
 }
 ```
@@ -101,6 +129,27 @@ Ejemplo de payload JWT:
 }
 ```
 
+## 🧪 Tests Automatizados
+
+Se incluyen tests de integración con pytest:
+* Validan autorización JWT y permisos
+* Validan CRUD de empleados, canales, sedes, ventas
+* Validan errores por JWT inválido, ID inexistente, o datos incorrectos
+
+Ejemplo de test:
+```bash
+def test_listar_empleados(client, token_factory):
+    token = token_factory("admin", "admin123")
+    headers = {"Authorization": f"{token.token_type} {token.access_token}"}
+    response = client.get("/api/v1/empleados/", headers=headers)
+    assert response.status_code == 200
+```
+
+Los tests se ejecutan desde la raiz del proyecto con:
+```bash
+python -m pytest -v  
+```
+> **Nota**: existen varios parámetros y opciones que se pueden combinar según se necesite.
 
 
 ## 📌 Endpoints
@@ -157,4 +206,4 @@ Ejemplo de payload JWT:
 * Migraciones con Alembic
 * Soporte para Docker
 * CI/CD con GitHub Actions
-* Tests automatizados
+* Más tests automatizados y cobertura completa
